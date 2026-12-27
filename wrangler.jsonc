@@ -1,0 +1,13 @@
+// Deploy do blog como Worker com static assets na Cloudflare.
+// O build (hugo --minify) roda no Workers Builds; aqui só dizemos onde está o site gerado.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gomex-me",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    // Mesmo comportamento do Netlify: rota inexistente devolve 404.html com status 404
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
